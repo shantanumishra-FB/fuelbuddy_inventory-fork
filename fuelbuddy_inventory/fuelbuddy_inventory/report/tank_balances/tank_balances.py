@@ -94,25 +94,25 @@ def columns():
 			"width": 90,
 		},
 		{"fieldname": "label", "label": "Label", "fieldtype": "Data", "width": 195},
-		{"fieldname": "vehicle_registration", "label": "Vehicle", "fieldtype": "Data", "width": 120},
-		{"fieldname": "vehicle_type", "label": "Vehicle Type", "fieldtype": "Data", "width": 100},
+		{"fieldname": "vehicle_registration", "label": "Vehicle", "fieldtype": "Data", "width": 130},
+		{"fieldname": "vehicle_type", "label": "Vehicle Type", "fieldtype": "Data", "width": 110},
 		{
 			"fieldname": "capacity_litres",
 			"label": "Capacity (L)",
 			"fieldtype": "Float",
 			"precision": 3,
-			"width": 120,
+			"width": 110,
 		},
 		{"fieldname": "balance", "label": "Balance (L)", "fieldtype": "Float", "precision": 3, "width": 105},
-		{"fieldname": "fill_percent", "label": "Fill %", "fieldtype": "Percent", "precision": 1, "width": 80},
-		{"fieldname": "disabled", "label": "Disabled", "fieldtype": "Check", "width": 80},
+		{"fieldname": "fill_percent", "label": "Fill %", "fieldtype": "Percent", "precision": 1, "width": 70},
+		# Int, not Check: a number card formats its sum by this fieldtype, and a Check shows a tick box.
+		{"fieldname": "out_of_range", "label": "Out of Range", "fieldtype": "Int", "width": 115},
 		{
 			"fieldname": "unposted_litres",
 			"label": "Unposted Deliveries (L)",
 			"fieldtype": "Float",
 			"precision": 3,
-			"width": 185,
+			"width": 180,
 		},
-		# Int, not Check: a number card formats its sum by this fieldtype, and a Check shows a tick box.
-		{"fieldname": "out_of_range", "label": "Out of Range", "fieldtype": "Int", "width": 115},
+		{"fieldname": "disabled", "label": "Disabled", "fieldtype": "Check", "width": 85},
 	]

@@ -12,8 +12,8 @@ def vehicle_name(tank):
 
 
 def chart_label(vehicle, compartment_no=None):
-	"""Short, as a report page cuts a label at about nine letters: "1 Sharjah 65035", compartment 2 ->
-	"65035-2", and "DXB-RAK-ST1", compartment 1 -> "RAK-ST1-1"."""
+	"""Short enough to stand whole under ten bars: "1 Sharjah 65035", compartment 2 -> "65035-2", and
+	"DXB-RAK-ST1", compartment 1 -> "RAK-ST1-1"."""
 	word = "-".join(vehicle.split()[-1].split("-")[-2:])
 	return f"{word}-{compartment_no}" if compartment_no else word
 
