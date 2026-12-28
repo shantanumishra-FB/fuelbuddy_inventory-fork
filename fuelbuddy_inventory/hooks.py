@@ -8,6 +8,8 @@ app_license = "mit"
 required_apps = ["erpnext"]
 
 after_install = "fuelbuddy_inventory.install.after_install"
+# On a new install the cards and charts are imported after after_install.
+after_sync = "fuelbuddy_inventory.install.add_to_stock_pages"
 after_migrate = "fuelbuddy_inventory.install.after_migrate"
 before_uninstall = "fuelbuddy_inventory.install.before_uninstall"
 
