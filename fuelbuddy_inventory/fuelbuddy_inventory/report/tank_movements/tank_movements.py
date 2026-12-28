@@ -33,7 +33,7 @@ def execute(filters=None):
 	from_date = getdate(filters.from_date or get_first_day(to_date))
 	if from_date > to_date:
 		frappe.throw(f"From Date ({from_date}) is after To Date ({to_date}).")
-	# With an empty date box, say which period this is.
+	# A call without a date (the report page sends both): say which period this is.
 	message = None
 	if not (filters.from_date and filters.to_date):
 		message = f"{formatdate(from_date)} to {formatdate(to_date)}"
