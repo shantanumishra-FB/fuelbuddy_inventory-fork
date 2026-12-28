@@ -153,7 +153,7 @@ def columns(by_vehicle):
 				"options": "Fuel Tank",
 				"width": 120,
 			},
-			{"fieldname": "label", "label": "Label", "fieldtype": "Data", "width": 200},
+			{"fieldname": "label", "label": "Label", "fieldtype": "Data", "width": 220},
 			*result,
 		]
 	return result + [

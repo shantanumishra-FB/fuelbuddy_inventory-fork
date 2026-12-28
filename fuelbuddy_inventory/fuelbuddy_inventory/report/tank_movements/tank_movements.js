@@ -25,4 +25,12 @@ frappe.query_reports["Tank Movements"] = {
 		const tank = report.get_filter("fuel_tank");
 		return tank.value && tank.set_link_title(tank.value);
 	},
+	// Room for the names under the bars, as on the dashboard: Frappe replaces the axisOptions the server sends.
+	after_datatable_render() {
+		const { chart, chart_options } = frappe.query_report;
+		// No bars this time: chart is still the previous one.
+		if (!chart_options) return;
+		chart.config.seriesLabelSpaceRatio = 1.1;
+		chart.draw(true);
+	},
 };

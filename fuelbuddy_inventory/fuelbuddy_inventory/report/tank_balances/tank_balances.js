@@ -11,4 +11,12 @@ frappe.query_reports["Tank Balances"] = {
 		{ fieldname: "vehicle_type", label: __("Vehicle Type"), fieldtype: "Select", options: "\nBOWSER\nCONTAINER\nTPT_TANK" },
 		{ fieldname: "include_disabled", label: __("Include Disabled"), fieldtype: "Check", default: 0 },
 	],
+	// Room for the names under the bars, as on the dashboard: Frappe replaces the axisOptions the server sends.
+	after_datatable_render() {
+		const { chart, chart_options } = frappe.query_report;
+		// No bars this time: chart is still the previous one.
+		if (!chart_options) return;
+		chart.config.seriesLabelSpaceRatio = 1.1;
+		chart.draw(true);
+	},
 };
