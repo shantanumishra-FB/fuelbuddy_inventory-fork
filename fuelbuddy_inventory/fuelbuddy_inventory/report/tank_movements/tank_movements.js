@@ -10,8 +10,18 @@ frappe.query_reports["Tank Movements"] = {
 		{ fieldname: "vehicle_registration", label: __("Vehicle"), fieldtype: "Data" },
 		{ fieldname: "fuel_tank", label: __("Fuel Tank"), fieldtype: "Link", options: "Fuel Tank" },
 	],
-	// The box holds no tank until its label arrives: without waiting, a copied link shows every tank.
 	onload(report) {
+		// Frappe ignores an emptied date, so the table still shows that period: the request and the link keep that date,
+		// and the box gets it back when it is left. Not while the mouse is in the date picker (inFocus): a new date is
+		// on its way. No page: the filter dialog of a card or chart, which can lack the dates.
+		for (const name of report.page ? ["from_date", "to_date"] : []) {
+			const date = report.get_filter(name);
+			date.get_value = () => date.value || date.last_value;
+			date.$input.on("blur", () => {
+				if (!date.$input.val() && !date.datepicker.inFocus) date.set_input(date.get_value());
+			}).trigger("blur"); // a link can carry an empty or impossible date
+		}
+		// The box holds no tank until its label arrives: without waiting, a copied link shows every tank.
 		const tank = report.get_filter("fuel_tank");
 		return tank.value && tank.set_link_title(tank.value);
 	},
