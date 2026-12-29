@@ -118,6 +118,8 @@ def _remove_from_pages():
 		("Workspace Chart", "chart_name", charts),
 	):
 		frappe.db.delete(doctype, {link_field: ["in", names]})
+		# A card or chart of ours that was deleted by force is not in names. On ERPNext's own pages its rows go by name.
+		frappe.db.delete(doctype, {"parent": STOCK, link_field: ["in", (*CARDS, *CHARTS)]})
 	content = frappe.db.get_value("Workspace", STOCK, "content")
 	if content:
 		_set_blocks([block for block in json.loads(content) if _block_name(block) not in (*CARDS, *CHARTS)])
