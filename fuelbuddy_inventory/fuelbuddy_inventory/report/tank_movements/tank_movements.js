@@ -11,11 +11,17 @@ frappe.query_reports["Tank Movements"] = {
 		{ fieldname: "fuel_tank", label: __("Fuel Tank"), fieldtype: "Link", options: "Fuel Tank" },
 	],
 	onload(report) {
-		// Frappe ignores an emptied date, so the table still shows that period: the request and the link keep that date,
-		// and the box gets it back when it is left. Not while the mouse is in the date picker (inFocus): a new date is
-		// on its way. No page: the filter dialog of a card or chart, which can lack the dates.
-		for (const name of report.page ? ["from_date", "to_date"] : []) {
-			const date = report.get_filter(name);
+		for (const name of ["from_date", "to_date"]) {
+			const date = report.get_filter(name, false);
+			if (!date) continue; // the filter dialog of a card or chart can lack the dates
+			// Outside a form a date box does not know its own date, so Frappe takes every fill for a change: the table loads
+			// again, and a chart's filter dialog hangs the tab. This tells it, while the box shows that date in full.
+			date.get_model_value = () => {
+				if (date.value && date.$input.val() === date.format_for_input(date.value)) return date.value;
+			};
+			if (!report.page) continue; // in a dialog a date may stay empty
+			// Frappe ignores an emptied date, so the table still shows that period: the request and the link keep it, and the
+			// box gets it back when it is left. Not while the mouse is in the date picker (inFocus): a new date is on its way.
 			date.get_value = () => date.value || date.last_value;
 			date.$input.on("blur", () => {
 				if (!date.$input.val() && !date.datepicker.inFocus) date.set_input(date.get_value());
